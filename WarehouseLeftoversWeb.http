@@ -1,0 +1,53 @@
+@host = http://localhost:5213
+
+### Создать товар
+POST {{host}}/products
+Content-Type: application/json
+
+{
+  "sku": "SKU-002",
+  "name": "Какао",
+  "totalQuantity": 100
+}
+
+### Список товаров
+GET {{host}}/products
+
+### Получить по id (вставь id из ответа на создание)
+GET {{host}}/products/ВСТАВЬ-СЮДА-ID
+
+### Обновить
+PUT {{host}}/products/ВСТАВЬ-СЮДА-ID
+Content-Type: application/json
+
+{
+  "name": "Кофе молотый 250г (новая пачка)",
+  "totalQuantity": 120
+}
+
+### Удалить
+DELETE {{host}}/products/ВСТАВЬ-СЮДА-ID
+
+### Создать товар (10 штук)
+POST {{host}}/products
+Content-Type: application/json
+
+{ "sku": "SKU-RES", "name": "Тестовый товар", "totalQuantity": 10 }
+
+### Зарезервировать 7 — должно пройти, доступно станет 3
+POST {{host}}/products/e1cd940a-47f0-4fdf-b1f6-e975aaddfc63/reserve
+Content-Type: application/json
+
+{ "quantity": 7 }
+
+### Зарезервировать ещё 5 — должно вернуть 409 (доступно только 3)
+POST {{host}}/products/e1cd940a-47f0-4fdf-b1f6-e975aaddfc63/reserve
+Content-Type: application/json
+
+{ "quantity": 5 }
+
+### Вернуть 4 из резерва — доступно станет 7
+POST {{host}}/products/e1cd940a-47f0-4fdf-b1f6-e975aaddfc63/release
+Content-Type: application/json
+
+{ "quantity": 4 }
